@@ -24,7 +24,7 @@
 
         body {
             background-color: #0b0d12;
-            display: flex;
+            
             justify-content: center;
             align-items: center;
             min-height: 100vh;
@@ -40,10 +40,10 @@
             max-width: 1100px;
             aspect-ratio: 16 / 9;
             background: #000;
-            border-radius: 12px;
+            
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
-            border: 1px solid #1a2230;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+            
         }
 
         video {
@@ -217,7 +217,7 @@
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="return false;"> 
 
     <div class="player-container" id="playerWrapper">
         
@@ -229,23 +229,20 @@
 
         <!-- الشريط الإخباري المتصل دون فواصل -->
         <div class="news-ticker">
-            <div class="ticker-badge">هنا شنگال</div>
+            <div class="ticker-badge">إيميوزك</div>
             <div class="ticker-content">
                 <div class="ticker-track">
                     <!-- المجموعة الأولى -->
                     <div class="ticker-item">
                         أهلاً بكم في البث المباشر
-                        <span class="dot">•</span>
-                        لإستماع على أفضل موسيقى والأغاني الايزيدي
-                        <span class="dot">•</span>
-                        لطلب اضافة الاغنية على القناة تواصل معنا عبر رقم الواتساب
+                        <span class="dot">•</span>ارسل اغنيتك المفضلة
+                        <span class="dot">•</span>واتساب هولندا 614827810
                         <span class="dot">•</span>
                     </div>
                     <!-- تكرار فوري لمنع أي فراغ أو انقطاع في الحركة -->
                     <div class="ticker-item">
-                        +31614827810
-                        <span class="dot">•</span>
-                        أستمتع بوقت جميل 
+                        أهلاً بكم في البث المباشر
+                        <span class="dot">•</span>اغاني مستمرة
                         <span class="dot">•</span>
                         تابعونا دائماً لمواكبة أهم المستجدات والأحداث المباشرة
                         <span class="dot">•</span>
@@ -270,7 +267,7 @@
                 <!-- علامة البث المباشر -->
                 <div class="live-tag">
                     <div class="live-dot"></div>
-                    <span>مباشر</span>
+                    <span>2026/12/01</span>
                 </div>
             </div>
 
@@ -286,7 +283,7 @@
 
     <script>
         // رابط بث القناة
-        const CHANNEL_M3U8_URL = "https://app.viloud.tv/hls/channel/sep/8ee21759d4f3b5de9fdecf9618b2c8f0/low.m3u8";
+        const CHANNEL_M3U8_URL = "https://app.viloud.tv/hls/channel/sep /8ee21759d4f3b5de9fdecf9618b2c8f0/low.m3u8";
 
         const video = document.getElementById('videoPlayer');
         const playBtn = document.getElementById('playBtn');
