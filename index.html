@@ -277,86 +277,9 @@
                     <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
                 </button>
             </div>
-            
-  <style>
-    /* تصميم أنيق للعداد */
-    .live-counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      padding: 6px 14px;
-      border-radius: 50px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      color: #1f2937;
-    }
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-  </style>
-</head>
-<body>
+        
 
-  <!-- مكان ظهور العداد في الصفحة -->
-  <div class="live-counter">
-    <span class="live-dot"></span>
-    <span>يشاهد الصفحة الآن: <strong id="live-count">1</strong></span>
-  </div>
-
-  <!-- استدعاء مكتبة PubNub -->
-  <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.7.4.5.min.js"></script>
-
-  <script>
-    // 1. ضع مفاتيحك التي نسختها هنا
-    const pubnub = new PubNub({
-      publishKey: "pub-c-f3efe08d-523d-4aaa-bb3c-97200acc69f7",
-      subscribeKey: "sub-c-cb7336e9-c065-440a-9a4f-c4876365d69d",
-      userId: "visitor-" + Math.random().toString(36).substring(2, 10)
-    });
-
-    // اسم القناة (يمكنك تغييره لأي اسم إنجليزي بدون مسافات)
-    const channel = "github-live-visitors";
-
-    // 2. تحديث الرقم تلقائياً عند دخول أو خروج أي زائر
-    pubnub.addListener({
-      presence: function(event) {
-        if (event.occupancy) {
-          document.getElementById("live-count").innerText = event.occupancy;
-        }
-      }
-    });
-
-    // 3. ربط الزائر بالقناة وتفعيل التتبع
-    pubnub.subscribe({
-      channels: [channel],
-      withPresence: true
-    });
-
-    // 4. جلب العدد الحالي بمجرد فتح الصفحة
-    pubnub.hereNow({ channels: [channel] }, function(status, response) {
-      if (response && response.totalOccupancy > 0) {
-        document.getElementById("live-count").innerText = response.totalOccupancy;
-      }
-    });
-
-    // 5. إرسال إشارة مغادرة فورية عند إغلاق التبويب أو المتصفح
-    window.addEventListener("beforeunload", function() {
-      pubnub.unsubscribeAll();
-    });
-  </script>
-
+  
 
         </div>
 
@@ -461,3 +384,87 @@
     </script>
 </body>
 </html>
+
+  <style>
+    /* تصميم أنيق للعداد */
+    .live-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #1f2937;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- مكان ظهور العداد في الصفحة -->
+  <div class="live-counter">
+    <span class="live-dot"></span>
+    <span>يشاهد الصفحة الآن: <strong id="live-count">1</strong></span>
+  </div>
+
+  <!-- استدعاء مكتبة PubNub -->
+  <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.7.4.5.min.js"></script>
+
+  <script>
+    // 1. ضع مفاتيحك التي نسختها هنا
+    const pubnub = new PubNub({
+      publishKey: "pub-c-f3efe08d-523d-4aaa-bb3c-97200acc69f7",
+      subscribeKey: "sub-c-cb7336e9-c065-440a-9a4f-c4876365d69d",
+      userId: "visitor-" + Math.random().toString(36).substring(2, 10)
+    });
+
+    // اسم القناة (يمكنك تغييره لأي اسم إنجليزي بدون مسافات)
+    const channel = "github-live-visitors";
+
+    // 2. تحديث الرقم تلقائياً عند دخول أو خروج أي زائر
+    pubnub.addListener({
+      presence: function(event) {
+        if (event.occupancy) {
+          document.getElementById("live-count").innerText = event.occupancy;
+        }
+      }
+    });
+
+    // 3. ربط الزائر بالقناة وتفعيل التتبع
+    pubnub.subscribe({
+      channels: [channel],
+      withPresence: true
+    });
+
+    // 4. جلب العدد الحالي بمجرد فتح الصفحة
+    pubnub.hereNow({ channels: [channel] }, function(status, response) {
+      if (response && response.totalOccupancy > 0) {
+        document.getElementById("live-count").innerText = response.totalOccupancy;
+      }
+    });
+
+    // 5. إرسال إشارة مغادرة فورية عند إغلاق التبويب أو المتصفح
+    window.addEventListener("beforeunload", function() {
+      pubnub.unsubscribeAll();
+    });
+  </script>
+
+</body>
+</html>
+
+
